@@ -3,7 +3,7 @@ export async function start(el, button) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(36, 1, 0.1, 300),
     body = new T.Group();
-  camera.position.z = 110;
+  camera.position.z = 124;
   scene.add(body, new T.HemisphereLight(0xfff6eb, 0xf4ba99, 1.65));
   for (let [x, y, z, power] of [
     [-4, 6, 3, 2],
@@ -82,18 +82,23 @@ export async function start(el, button) {
   ]) {
     slab(w, h, 0.35, h * 0.44, color, 0.3, 0, y, 0.05).rotation.x = Math.PI / 2;
   }
-  slab(10, 10, 4, 1.6, 0x252427, -1, 0, 22);
+  slab(17, 44, 10, 1.5, 0x222024, 0, -31, 0, 0.5);
   for (let [r, z, col] of [
-    [3.9, 1, 0x77716b],
-    [3.5, 1.4, 0x0d0c10],
+    [6.7, 1, 0xe33114],
+    [5.1, 1.4, 0x0d0c10],
     [2.45, 1.8, 0x383844],
     [1.9, 2, 0x11121f],
     [1, 2.2, 0x25354b],
   ]) {
-    mesh(new T.CylinderGeometry(r, r, 0.55, 48), col, 0, 22.7, z).rotation.x =
-      Math.PI / 2;
+    mesh(
+      new T.CylinderGeometry(r, r, 0.55, 48),
+      col,
+      -31,
+      0,
+      z + 4.3,
+    ).rotation.x = Math.PI / 2;
   }
-  mesh(new T.SphereGeometry(0.36), 0xffffff, -0.75, 23.5, 2.46);
+  mesh(new T.SphereGeometry(0.36), 0xffffff, -31.75, 0.8, 6.76);
   let [room, orb] = await Promise.all(
     ["day", "neutral"].map(async (name) => {
       let i = new Image();
@@ -152,7 +157,8 @@ export async function start(el, button) {
       -0.13 + t * 0.2,
       "YXZ",
     );
-    body.scale.setScalar(1 + t * 0.24);
+    body.scale.setScalar(1 + t * 0.1);
+    body.position.x = 8 * Math.cos(body.rotation.y);
     renderer.render(scene, camera);
   }
   function update() {

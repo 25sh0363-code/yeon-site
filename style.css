@@ -407,3 +407,82 @@ footer {
     radial-gradient(ellipse 34% 36% at 50% 58%, #211b22 96%, transparent 100%),
     radial-gradient(ellipse 44% 40% at 50% 54%, #fa8072 95%, transparent 100%);
 }
+#picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#picker button {
+  padding: 9px 16px;
+  border: 1px solid #35271f35;
+  border-radius: 30px;
+}
+#picker button[aria-pressed="true"] {
+  background: #35271f;
+  color: white;
+}
+#media {
+  background: none;
+  padding: 0;
+  width: 55%;
+}
+#media figure,
+#display.actual {
+  display: block;
+  overflow: hidden;
+  background: #1e1e22;
+  border: 0;
+  border-radius: 22px;
+  aspect-ratio: 1.38;
+  margin: 0;
+  width: 100%;
+}
+#display.actual {
+  aspect-ratio: 1;
+}
+#media figure img,
+#display.actual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  border-radius: 0;
+}
+#media figure img.turn,
+#display.actual img.turn {
+  transform: rotate(-90deg) scale(1.05);
+  object-position: center;
+}
+#media figure:has(.turn) {
+  aspect-ratio: 1;
+}
+#media figcaption {
+  line-height: 1.5;
+  margin-top: 16px;
+}
+#fallback:before {
+  content: "";
+  position: absolute;
+  width: 47%;
+  height: 111%;
+  top: -5%;
+  right: 105%;
+  border-radius: 10%;
+  background: radial-gradient(
+    circle,
+    #110f14 18%,
+    #bb3823 19% 24%,
+    #201e20 25%
+  );
+  box-shadow: 4px 8px #514844;
+}
+#fallback {
+  position: relative;
+  transform: translateX(17%) rotate(8deg) scale(0.84);
+}
+@media (max-width: 800px) {
+  #media {
+    width: 100%;
+  }
+}
+#media figure img[src$="desk.jpg"] { object-position: left center; }

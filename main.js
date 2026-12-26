@@ -131,9 +131,17 @@ const apps = [
     "YEON Connect",
     "happy",
     "Mac · Connected",
-    "Control your Mac through the native YEON Connect app.",
+    "Open apps, play music on Spotify or change the volume on your Mac through YEON Connect.",
   ],
 ];
+const { photos, video, devpost } = window.yeonMedia;
+function photoImage(photo) {
+  const img = new Image();
+  img.src = photo.src;
+  img.alt = photo.alt;
+  if (photo.turn) img.className = "turn";
+  return img;
+}
 for (const [title, icon, sample, copy] of apps) {
   const btn = document.createElement("button");
   btn.innerHTML = '<img alt="" src="./' + icon + '.png">' + title;
@@ -141,29 +149,50 @@ for (const [title, icon, sample, copy] of apps) {
     for (const item of $("#choices").children)
       item.setAttribute("aria-pressed", item === btn);
     $("#display").innerHTML = btn.innerHTML + "<strong>" + sample + "</strong>";
+    const photo = photos.find((item) => item.app === title);
+    $("#display").classList.toggle("actual", !!photo);
+    if (photo) $("#display").replaceChildren(photoImage(photo));
+    $(".demo small").textContent = photo
+      ? "Hardware photo"
+      : "Browser simulation";
     $("#description").textContent = copy;
   };
   $("#choices").append(btn);
 }
 $("#choices button").click();
-const { photos, video, devpost } = window.yeonMedia;
+
 $("#dev").href = devpost || "https://devpost.com/software/search?query=YEON";
 $("#dev").textContent = devpost ? "Devpost ↗" : "Search Devpost ↗";
 if (!photos.length)
   $("#media").innerHTML =
     '<img class="placeholder" alt="" src="./moments.png">Hardware photos coming soon<br>';
-for (const { src, alt } of photos) {
-  let im = new Image();
-  im.src = src;
-  im.alt = alt;
-  $("#media").append(im);
+if (photos.length) {
+  const picker = document.createElement("div");
+  picker.id = "picker";
+  $("#real article").append(picker);
+  const stage = document.createElement("figure");
+  const caption = document.createElement("figcaption");
+  caption.setAttribute("aria-live", "polite");
+  $("#media").append(stage, caption);
+  for (const photo of photos) {
+    const btn = document.createElement("button");
+    btn.textContent = photo.label || photo.alt;
+    btn.onclick = () => {
+      for (const option of picker.children)
+        option.setAttribute("aria-pressed", option === btn);
+      stage.replaceChildren(photoImage(photo));
+      caption.textContent = photo.alt;
+    };
+    picker.append(btn);
+  }
+  picker.firstChild.click();
 }
 if (video) {
   let link = document.createElement("a");
   link.href = video;
   link.textContent = "Watch the hardware demo ↗";
   $("#media").append(link);
-} else $("#media").append("Demo video coming soon");
+}
 const model = $("#model"),
   rotate = $("#rotate");
 function simple() {
