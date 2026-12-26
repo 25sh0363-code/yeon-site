@@ -1,20 +1,157 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YEON 연 — A pocket AI companion</title><meta name="description" content="Meet YEON, a pocket-sized AI companion built on ESP-Mosaico. Explore its pixel apartment, eight apps and embedded design."><link rel="icon" href="./neutral.png"><script src="./media.js"></script></head>
-<body>
-<header id="overview">
-<canvas id="sky" aria-hidden="true"></canvas>
-<nav><a class="brand" href="#overview"><i></i>YEON</a><div><a href="#meet">Companion</a><a href="#apps">Apps</a><a href="#hardware">Hardware</a><a href="#story">Story</a></div><a class="git" href="https://github.com/25sh0363-code/yeon-site"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4.1-1.4-4.1-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.5 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.4-1.6 3.4-1.3 3.4-1.3.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg>GitHub ↗</a></nav>
-<div class="hero"><div class="copy"><small><b></b>Pocket AI companion</small><h1>YEON<sup lang="ko">연</sup></h1><h2>More than a device.<br><em>A connection.</em></h2><a class="cta" href="#meet">Meet YEON <span>↓</span></a></div>
-<div class="stage"><div id="model" aria-label="Interactive ESP-Mosaico render"><div id="fallback"><img src="./neutral.png" alt="YEON in its apartment"></div></div><button id="rotate" aria-label="Rotate device"><span>↔</span> Drag to rotate</button></div></div>
-</header>
-<main>
-<section id="meet"><div class="room"><img src="./happy.png" alt="YEON smiling at home"></div><article><small>01 / Companion</small><h2>Meet your<br><em>companion.</em></h2><p>YEON takes its name from 연, a Korean word for a meaningful connection. A little salmon-pink orb lives in the apartment on your screen.</p><p>Talk to BUDDY by voice. Watch its expression change as it listens. ECHO keeps saved details between conversations, so you can pick up where you left off.</p><button id="light">Switch to daylight ☀</button></article></section>
-<section id="apps"><article><small>02 / Applications</small><h2>Eight ways to<br><em>connect.</em></h2><div id="choices"></div></article><div class="demo"><div id="display" aria-live="polite"></div><small>Browser simulation</small><p id="description"></p></div></section>
-<div class="dark"><section id="hardware"><article><small>03 / ESP-Mosaico</small><h2>Engineered<br>for the <em>edge.</em></h2><p>45.19 × 45.19 × 11.48 mm</p><p>A square AMOLED touchscreen, USB-C, side expansion headers and a camera attachment fit into a pocket-sized enclosure.</p></article><div>
-<details open><summary>ESP32-S31 & FreeRTOS</summary><p>Native C/C++ runs on the microcontroller. FreeRTOS schedules tasks for audio, networking and the interface so each can make progress while others wait for data.</p></details>
-<details><summary>LVGL & pixel art</summary><p>LVGL draws the touch interface. RGB565 backgrounds use two bytes per pixel, and run-length encoding compresses repeated transparent pixels in the character sprites.</p></details>
-<details><summary>Gemini Live</summary><p>YEON captures audio and plays the response on the device. Gemini Live handles conversational inference in the cloud over a network connection.</p></details>
-<details><summary>Persistent memory</summary><p>Saved memories live in persistent storage on the device, separate from the temporary data used by an active conversation.</p></details></div></section></div>
-<section id="real"><article><small>04 / Real hardware</small><h2>On the <em>desk.</em></h2></article><div id="media"></div></section>
-<section id="story"><article><small>05 / Origin</small><h2>Built by<br><em>a student.</em></h2></article><p>Could a computer small enough to carry feel familiar each time you switched it on? That question shaped YEON. Building it meant working at two scales, from the light in a pixel apartment to the bytes needed to store each expression. Voice gave the character a way to answer. Memory gave it a way to remember.</p></section>
-</main><footer><a href="#overview" class="brand"><i></i>YEON</a><a href="https://github.com/25sh0363-code/yeon-site">Site on GitHub ↗</a><a id="dev"></a></footer>
-<script type="module" src="./main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YEON 연 — A pocket AI companion</title>
+    <meta
+      name="description"
+      content="Meet YEON, a pocket-sized AI companion built on ESP-Mosaico. Explore its pixel apartment, eight apps and embedded design."
+    />
+    <link rel="icon" href="./neutral.png" />
+    <script src="./media.js"></script>
+  </head>
+  <body>
+    <header id="overview">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <nav>
+        <a class="brand" href="#overview"><i></i>YEON</a>
+        <div>
+          <a href="#meet">Companion</a><a href="#apps">Apps</a
+          ><a href="#hardware">Hardware</a><a href="#story">Story</a>
+        </div>
+        <a class="git" href="https://github.com/25sh0363-code/yeon-site"
+          ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4.1-1.4-4.1-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.5 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.4-1.6 3.4-1.3 3.4-1.3.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 0"
+            /></svg
+          >GitHub ↗</a
+        >
+      </nav>
+      <div class="hero">
+        <div class="copy">
+          <small><b></b>Pocket AI companion</small>
+          <h1>YEON<sup lang="ko">연</sup></h1>
+          <h2>More than a device.<br /><em>A connection.</em></h2>
+          <a class="cta" href="#meet">Meet YEON <span>↓</span></a>
+        </div>
+        <div class="stage">
+          <div id="model" aria-label="Interactive ESP-Mosaico render">
+            <div id="fallback">
+              <img src="./neutral.png" alt="YEON in its apartment" />
+            </div>
+          </div>
+          <button id="rotate" aria-label="Rotate device">
+            <span>↔</span> Drag to rotate
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="meet">
+        <div class="room">
+          <img src="./happy.png" alt="YEON smiling at home" />
+        </div>
+        <article>
+          <small>01 / Companion</small>
+          <h2>Meet your<br /><em>companion.</em></h2>
+          <p>
+            YEON takes its name from 연, a Korean word for a meaningful
+            connection. A little salmon-pink orb lives in the apartment on your
+            screen.
+          </p>
+          <p>
+            Talk to BUDDY by voice. Watch its expression change as it listens.
+            ECHO keeps saved details between conversations, so you can pick up
+            where you left off.
+          </p>
+          <button id="light">Switch to daylight ☀</button>
+        </article>
+      </section>
+      <section id="apps">
+        <article>
+          <small>02 / Applications</small>
+          <h2>Eight ways to<br /><em>connect.</em></h2>
+          <div id="choices"></div>
+        </article>
+        <div class="demo">
+          <div id="display" aria-live="polite"></div>
+          <small>Browser simulation</small>
+          <p id="description"></p>
+        </div>
+      </section>
+      <div class="dark">
+        <section id="hardware">
+          <article>
+            <small>03 / ESP-Mosaico</small>
+            <h2>Engineered<br />for the <em>edge.</em></h2>
+            <p>45.19 × 45.19 × 11.48 mm</p>
+            <p>
+              A square AMOLED touchscreen, USB-C, side expansion headers and a
+              camera attachment fit into a pocket-sized enclosure.
+            </p>
+          </article>
+          <div>
+            <details open>
+              <summary>ESP32-S31 & FreeRTOS</summary>
+              <p>
+                Native C/C++ runs on the microcontroller. FreeRTOS schedules
+                tasks for audio, networking and the interface so each can make
+                progress while others wait for data.
+              </p>
+            </details>
+            <details>
+              <summary>LVGL & pixel art</summary>
+              <p>
+                LVGL draws the touch interface. RGB565 backgrounds use two bytes
+                per pixel, and run-length encoding compresses repeated
+                transparent pixels in the character sprites.
+              </p>
+            </details>
+            <details>
+              <summary>Gemini Live</summary>
+              <p>
+                YEON captures audio and plays the response on the device. Gemini
+                Live handles conversational inference in the cloud over a
+                network connection.
+              </p>
+            </details>
+            <details>
+              <summary>Persistent memory</summary>
+              <p>
+                Saved memories live in persistent storage on the device,
+                separate from the temporary data used by an active conversation.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+      <section id="real">
+        <article>
+          <small>04 / Real hardware</small>
+          <h2>On the <em>desk.</em></h2>
+        </article>
+        <div id="media"></div>
+      </section>
+      <section id="story">
+        <article>
+          <small>05 / Origin</small>
+          <h2>Built by<br /><em>a student.</em></h2>
+        </article>
+        <p>
+          Could a computer small enough to carry feel familiar each time you
+          switched it on? That question shaped YEON. Building it meant working
+          at two scales, from the light in a pixel apartment to the bytes needed
+          to store each expression. Voice gave the character a way to answer.
+          Memory gave it a way to remember.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="#overview" class="brand"><i></i>YEON</a
+      ><a href="https://github.com/25sh0363-code/yeon-site">Site on GitHub ↗</a
+      ><a id="dev"></a>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
