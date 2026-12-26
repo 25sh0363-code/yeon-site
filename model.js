@@ -99,17 +99,34 @@ export async function start(el, button) {
     ).rotation.x = Math.PI / 2;
   }
   mesh(new T.SphereGeometry(0.36), 0xffffff, -31.75, 0.8, 6.76);
-  const loader = new T.TextureLoader();
-  const texture = await loader.loadAsync(document.querySelector("#fallback img").src);
-  window.addEventListener("yeon-screen", async ({ detail }) => {
-    const image = new Image();
-    image.src = detail;
-    await image.decode();
-    if (image.src !== document.querySelector("#fallback img").src) return;
-    texture.image = image;
-    texture.needsUpdate = true;
-    update();
-  });
+  let [room, orb] = await Promise.all(
+    ["day", "neutral"].map(async (name) => {
+      let i = new Image();
+      i.src = "./" + name + ".png";
+      await i.decode();
+      return i;
+    }),
+  );
+  let cv = document.createElement("canvas");
+  cv.width = cv.height = 480;
+  let ctx = cv.getContext("2d");
+  ctx.beginPath();
+  ctx.roundRect(0, 0, 480, 480, 35);
+  ctx.clip();
+  ctx.drawImage(room, 0, 0);
+  ctx.fillStyle = "#28192688";
+  ctx.beginPath();
+  ctx.ellipse(244, 417, 72, 12, 0, 0, 7);
+  ctx.fill();
+  ctx.shadowColor = "#191223";
+  ctx.shadowBlur = 10;
+  // A plain backing keeps the window from showing through the sprite grid.
+  ctx.fillStyle = "#221925";
+  ctx.beginPath();
+  ctx.arc(244, 322, 78, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.drawImage(orb, 143, 214, 202, 202);
+  let texture = new T.CanvasTexture(cv);
   texture.colorSpace = T.SRGBColorSpace;
   texture.anisotropy = 4;
   mesh(
