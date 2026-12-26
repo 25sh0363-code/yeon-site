@@ -88,49 +88,17 @@ const apps = [
   [
     "BUDDY",
     "neutral",
-    "“How was your day?”",
     "Talk out loud with your companion and see its expressions change.",
   ],
-  [
-    "ECHO",
-    "echo",
-    "Saved · Jasmine tea",
-    "Keep a preference for your next conversation.",
-  ],
-  [
-    "LENS",
-    "lens",
-    "“That’s a fern.”",
-    "Point the camera at an object and ask about it.",
-  ],
-  [
-    "GRAPH",
-    "graph",
-    "▁▃▆█▆▃▁▃▆█",
-    "Explore plots, diagrams and AI-generated artwork.",
-  ],
-  [
-    "PLAY",
-    "play",
-    "♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜",
-    "Play interactive games or challenge the AI to chess.",
-  ],
-  [
-    "MOMENTS",
-    "moments",
-    "Sunset · 18:42",
-    "Take a photograph and revisit it later.",
-  ],
-  [
-    "RELAY",
-    "relay",
-    "안녕하세요 → Hello",
-    "Translate speech between languages in real time.",
-  ],
+  ["ECHO", "echo", "Keep a preference for your next conversation."],
+  ["LENS", "lens", "Point the camera at an object and ask about it."],
+  ["GRAPH", "graph", "Explore plots, diagrams and AI-generated artwork."],
+  ["PLAY", "play", "Play interactive games or challenge the AI to chess."],
+  ["MOMENTS", "moments", "Take a photograph and revisit it later."],
+  ["RELAY", "relay", "Translate speech between languages in real time."],
   [
     "YEON Connect",
     "connect",
-    "Mac · Connected",
     "Open apps, play music on Spotify or change the volume on your Mac through YEON Connect.",
   ],
 ];
@@ -142,19 +110,26 @@ function photoImage(photo) {
   if (photo.turn) img.className = "turn";
   return img;
 }
-for (const [title, icon, sample, copy] of apps) {
+for (const [title, icon, copy] of apps) {
   const btn = document.createElement("button");
   btn.innerHTML = '<img alt="" src="./' + icon + '.png">' + title;
   btn.onclick = () => {
     for (const item of $("#choices").children)
       item.setAttribute("aria-pressed", item === btn);
-    $("#display").innerHTML = btn.innerHTML + "<strong>" + sample + "</strong>";
     const photo = photos.find((item) => item.app === title);
-    $("#display").classList.toggle("actual", !!photo);
-    if (photo) $("#display").replaceChildren(photoImage(photo));
-    $(".demo small").textContent = photo
-      ? "Hardware photo"
-      : "Browser simulation";
+    const detail = ["ECHO", "MOMENTS"].includes(title);
+    const display = $("#display");
+    display.classList.toggle("actual", !!photo);
+    if (photo) {
+      const img = photoImage(photo);
+      if (!photo.turn) img.src = photo.src.replace(".jpg", ".webp");
+      display.replaceChildren(img);
+    } else display.replaceChildren(btn.firstChild.cloneNode());
+    $(".demo small").textContent = detail
+      ? "Launcher icon · photo"
+      : photo
+        ? "Hardware photo"
+        : "Project artwork";
     $("#description").textContent = copy;
   };
   $("#choices").append(btn);
@@ -196,14 +171,19 @@ if (video) {
 }
 const model = $("#model"),
   rotate = $("#rotate");
+const screens = ["home", "chess", "lens", "graph", "relay"];
+const names = ["BUDDY", "PLAY", "LENS", "GRAPH", "RELAY"];
+let index = 0;
+$("#next-screen").onclick = () => {
+  index = (index + 1) % screens.length;
+  const img = $("#fallback img");
+  img.src = "./images/" + screens[index] + ".webp";
+  img.alt = names[index] + " photographed on YEON";
+  $("#next-screen").textContent = names[index] + " →";
+  window.dispatchEvent(new CustomEvent("yeon-screen", { detail: img.src }));
+};
 function simple() {
-  rotate.textContent = "Switch apartment lighting";
-  let day = true;
-  rotate.onclick = () => {
-    day = !day;
-    $("#fallback").style.backgroundImage =
-      "url(./" + (day ? "day" : "night") + ".png)";
-  };
+  rotate.hidden = true;
 }
 if (matchMedia("(max-width: 700px), (prefers-reduced-motion: reduce)").matches)
   simple();

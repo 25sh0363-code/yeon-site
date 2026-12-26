@@ -9,7 +9,7 @@
       content="Meet YEON, a pocket-sized AI companion built on ESP-Mosaico. Explore its pixel apartment, eight apps and embedded design."
     />
     <link rel="icon" href="./neutral.png" />
-    <script src="./media.js?v=2"></script>
+    <script src="./media.js?v=3"></script>
   </head>
   <body>
     <header id="overview">
@@ -38,10 +38,12 @@
         <div class="stage">
           <div id="model" aria-label="Interactive ESP-Mosaico render">
             <div id="fallback">
-              <img src="./neutral.png" alt="YEON in its apartment" />
+              <img src="./images/home.webp" alt="BUDDY photographed on YEON" />
             </div>
           </div>
-          <button id="rotate" aria-label="Rotate device">
+          <button id="next-screen" aria-label="Next photographed screen">
+            BUDDY →</button
+          ><button id="rotate" aria-label="Rotate device">
             <span>↔</span> Drag to rotate
           </button>
         </div>
@@ -76,7 +78,7 @@
         </article>
         <div class="demo">
           <div id="display" aria-live="polite"></div>
-          <small>Browser simulation</small>
+          <small>Hardware photo</small>
           <p id="description"></p>
         </div>
       </section>

@@ -12,4 +12,4 @@ Run `npm run build`, review changes, then commit the updated public and docs dir
 
 ## Artwork
 
-The day and night backgrounds, character sprites and launcher art come from the project's embedded art tables. The case is an illustrative procedural model. App examples simulate the interface with sample content. This site has no device or cloud connection.
+The day and night backgrounds, character sprites and launcher art come from the project's embedded art tables. The case is an illustrative procedural model. Screen textures are mapped from hardware photographs. ECHO, MOMENTS and Settings show launcher details only.
