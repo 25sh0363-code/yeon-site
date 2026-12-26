@@ -129,7 +129,7 @@ const apps = [
   ],
   [
     "YEON Connect",
-    "happy",
+    "connect",
     "Mac · Connected",
     "Open apps, play music on Spotify or change the volume on your Mac through YEON Connect.",
   ],
@@ -163,9 +163,10 @@ $("#choices button").click();
 
 $("#dev").href = devpost || "https://devpost.com/software/search?query=YEON";
 $("#dev").textContent = devpost ? "Devpost ↗" : "Search Devpost ↗";
-if (!photos.length)
-  $("#media").innerHTML =
-    '<img class="placeholder" alt="" src="./moments.png">Hardware photos coming soon<br>';
+if (!photos.length && !video) {
+  $("#real").hidden = true;
+  $("#story small").textContent = "04 / Origin";
+}
 if (photos.length) {
   const picker = document.createElement("div");
   picker.id = "picker";

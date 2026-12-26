@@ -118,20 +118,14 @@ export async function start(el, button) {
   ctx.beginPath();
   ctx.ellipse(244, 417, 72, 12, 0, 0, 7);
   ctx.fill();
-  ctx.fillStyle = "#fa8072";
+  ctx.shadowColor = "#191223";
+  ctx.shadowBlur = 10;
+  // A plain backing keeps the window from showing through the sprite grid.
+  ctx.fillStyle = "#221925";
   ctx.beginPath();
-  ctx.ellipse(244, 323, 89, 81, 0, 0, 7);
-  ctx.fill();
-  ctx.fillStyle = "#211b22";
-  ctx.beginPath();
-  ctx.ellipse(244, 331, 70, 72, 0, 0, 7);
+  ctx.arc(244, 322, 78, 0, 2 * Math.PI);
   ctx.fill();
   ctx.drawImage(orb, 143, 214, 202, 202);
-  ctx.fillStyle = "#fffaf1";
-  ctx.beginPath();
-  for (let x of [214, 259]) ctx.roundRect(x, 298, 15, 39, 8);
-  ctx.roundRect(239, 349, 10, 4, 2);
-  ctx.fill();
   let texture = new T.CanvasTexture(cv);
   texture.colorSpace = T.SRGBColorSpace;
   texture.anisotropy = 4;
